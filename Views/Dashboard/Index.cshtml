@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["BodyClass"] = "dashboard-page";
+    ViewData["PinkGlowStyle"] = "top: -20%; left: 30%;";
+    ViewData["BlueGlowStyle"] = "bottom: 10%; right: -10%;";
+}
+
+<div class="dashboard-layout">
+    <aside class="glass-sidebar">
+        <div class="logo sidebar-logo"><span class="logo-icon">👑</span> Venue Craft</div>
+        <div class="user-profile">
+            <div class="avatar-circle" id="d_av">B</div>
+            <div class="user-info"><h4 id="d_un"></h4><span>Event Organizer</span></div>
+        </div>
+        <nav class="sidebar-menu" id="d_menu"></nav>
+        <a asp-controller="Home" asp-action="Index" class="logout-link" onclick="try{sessionStorage.removeItem('vc_user')}catch(e){}">🚪 Logout</a>
+    </aside>
+
+    <main class="dashboard-content">
+        <header class="dashboard-header glass-card">
+            <button id="menuBtn" class="btn-secondary" onclick="document.body.classList.toggle('menu-open')">☰</button>
+            <div style="flex:1;min-width:0">
+                <input id="d_en" class="ti" style="font-size:1.8rem;font-weight:800;width:100%" onchange="E().name=this.value;save();render()">
+                <input id="d_es" class="ti event-subtitle" style="width:100%" onchange="E().sub=this.value;save()">
+            </div>
+            <div class="row" style="margin:0">
+                <select id="d_sel" class="auth-input" onchange="ev=+this.value;render()"></select>
+                <button class="btn-secondary" onclick="newEv()">+ Event</button>
+                <button class="btn-secondary" onclick="printReport()">🖨️ Report</button>
+            </div>
+        </header>
+        <section id="d_tab" class="dash-tab active"></section>
+    </main>
+</div>
+
+<div id="print_area"></div>
+<div id="toasts"></div>
+<div id="scrim" onclick="document.body.classList.remove('menu-open')"></div>
+
+<script src="~/js/store.js"></script>
+<script src="~/js/dashboard.js"></script>

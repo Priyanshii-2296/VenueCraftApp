@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Authentication";
+    ViewData["BodyClass"] = "auth-page";
+}
+
+<div class="auth-wrapper">
+    <div class="glass-card auth-card">
+        <div class="logo auth-logo">
+            <span class="logo-icon">👑</span> Venue Craft
+        </div>
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div style="color: #c9705c; margin-bottom: 15px; font-size: 0.9rem;">@ViewBag.ErrorMessage</div>
+        }
+
+        <form method="post" asp-action="Login" id="loginForm" data-dash="@Url.Action("Index", "Dashboard")" class="auth-form active-form">
+            <h2>Welcome Back</h2>
+            <p class="auth-subtitle">Log in to manage your events</p>
+            
+            <input type="email" name="email" class="auth-input" placeholder="Email (e.g., bansi@gmail.com)" required>
+            <input type="password" name="password" class="auth-input" placeholder="Password" required>
+            
+            <button type="submit" class="btn-primary auth-submit">Login <span>&rarr;</span></button>
+            <span class="auth-switch" onclick="toggleAuth()">New to Venue Craft? <b>Create an account</b></span>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden-form">
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Start organizing with Venue Craft</p>
+            
+            <input type="text" class="auth-input" placeholder="Full Name (e.g., Bansi Bhimani)" required>
+            <input type="email" class="auth-input" placeholder="Email Address" required>
+            <input type="password" class="auth-input" placeholder="Password" required>
+            
+            <button type="submit" class="btn-primary auth-submit">Register <span>&rarr;</span></button>
+            <span class="auth-switch" onclick="toggleAuth()">Already have an account? <b>Log in</b></span>
+        </form>
+    </div>
+</div>
+
+<script>
+    function toggleAuth() {
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        
+        if (loginForm.classList.contains('active-form')) {
+            loginForm.classList.remove('active-form');
+            loginForm.classList.add('hidden-form');
+            registerForm.classList.remove('hidden-form');
+            registerForm.classList.add('active-form');
+        } else {
+            registerForm.classList.remove('active-form');
+            registerForm.classList.add('hidden-form');
+            loginForm.classList.remove('hidden-form');
+            loginForm.classList.add('active-form');
+        }
+    }
+</script>
+
+<script src="~/js/store.js"></script>
+<script src="~/js/auth.js"></script>

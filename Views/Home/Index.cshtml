@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Make Life Easier";
+}
+
+<div class="home">
+<div class="strip caps">Plan your next event with Venue Craft</div>
+<header class="mast"><div class="wrap">
+    <div class="side caps">Floor plans &amp; budgets</div>
+    <a class="brand" href="#home">Venue Craft<small class="caps">Event planning portal</small></a>
+    <div class="side caps">Your team, in one place</div>
+</div></header>
+<nav class="topnav caps" aria-label="Main"><div class="wrap">
+    <a href="#home">Home</a><a href="#features">Features</a><a href="#portal">Portal</a>
+    <a asp-controller="Account" asp-action="Login" class="login">Login / Register</a>
+</div></nav>
+
+<main id="home">
+<section class="hero"><div class="wrap">
+    <div>
+        <h1>Make life<br><em>easier</em></h1>
+        <p>Organize every part of your event. From interactive floor plans to live budget tracking, Venue Craft does the heavy lifting so you can focus on the celebration.</p>
+        <div class="actions"><a asp-controller="Account" asp-action="Login" class="btn caps">Enter portal</a></div>
+    </div>
+    <div class="collage">
+        <div class="ph light a"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Event stage" onerror="this.remove()"></div>
+        <div class="ph b"><img src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80" alt="Zenith Gala" onerror="this.remove()"><span class="lbl caps">Zenith Gala</span></div>
+        <div class="quote"><p>Venue Craft saved us 20 hours on floor plans alone.</p><span class="who caps">Sarah L., Event Director</span></div>
+    </div>
+</div></section>
+
+<section class="band" id="portal"><div class="wrap">
+    <h2>Every detail,<br>handled</h2>
+    <p class="lede">Lay out the room, track what you spend, and keep vendors and staff aligned, all from one portal.</p>
+    <div class="tiles">
+        <div><div class="ph"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Venue layout" onerror="this.remove()"></div><div class="cap caps">Floor plans</div></div>
+        <div><div class="ph light"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Budget diary" onerror="this.remove()"></div><div class="cap caps">Budget diary</div></div>
+        <div><div class="ph"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80" alt="Team roles" onerror="this.remove()"></div><div class="cap caps">Team roles</div></div>
+    </div>
+</div></section>
+
+<section class="feat" id="features"><div class="wrap">
+    <div class="head"><span class="caps" style="color:var(--rust)">What's inside</span><h2>Stunning events start with a plan</h2></div>
+    <div class="frow">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Venue blueprint" onerror="this.remove()"></div>
+        <div class="txt"><span class="tag caps">Interactive design</span><h3>The venue blueprint</h3>
+        <p>Drag tables, stages and AV booths onto your own room dimensions. Know exactly where everything goes before the doors open.</p>
+        <ul><li>Drag and drop layout</li><li>Custom venue dimensions</li><li>Exportable floor plans</li></ul></div>
+    </div>
+    <div class="frow flip">
+        <div class="ph light"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=800&q=80" alt="Budget diary" onerror="this.remove()"></div>
+        <div class="txt"><span class="tag caps">Financial control</span><h3>Smart budget diary</h3>
+        <p>Log estimated costs against actual spending as it happens, so no expense catches you off guard.</p>
+        <ul><li>Real-time totals</li><li>Categorized expenses</li><li>Spending charts</li></ul></div>
+    </div>
+    <div class="frow">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80" alt="Team planning" onerror="this.remove()"></div>
+        <div class="txt"><span class="tag caps">Team management</span><h3>Seamless role allocation</h3>
+        <p>Assign roles, keep vendor details together, and send a WhatsApp message straight from your portal.</p>
+        <ul><li>Vendor and staff directories</li><li>One-click messaging</li><li>Duty assignment tracking</li></ul></div>
+    </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+    <h2>Ready to plan your next event?</h2>
+    <p>Create your portal and start with a blank floor plan.</p>
+    <a asp-controller="Account" asp-action="Login" asp-route-register="1" class="btn solid caps">Create your portal</a>
+</div></section>
+<footer class="caps">Venue Craft &nbsp;&middot;&nbsp; Event planning, made easier</footer>
+</main>
+</div>
