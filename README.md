@@ -65,8 +65,6 @@ erDiagram
 ## Security notes
 Parameterized SQL only · PBKDF2-SHA256 hashes (210k iterations) · HttpOnly SameSite=Lax cookie · server-side validation of every field · role re-checked against the database on each request · login lock-out after 5 failures.
 
-## University / Faculty: Faculty of Engineering and Technology — Department of Computer Science and Engineering
-
 ## Course - 01CE1523 - .NET Technologies
 
 ## Batch: B
